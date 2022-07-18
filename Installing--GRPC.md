@@ -1,4 +1,25 @@
 install prerequisites:
+
+update cmake jetson nano 3.10 to 3.19 
+
+```
+
+sudo apt install -y libssl-dev openssl1.0
+sudo apt install -y qt5-default
+
+wget -c --show-progress https://github.com/Kitware/CMake/releases/download/v3.19.1/cmake-3.19.1.tar.gz
+tar xvf cmake-3.19.1.tar.gz
+mkdir cmake-3.19.1-build
+cd cmake-3.19.1-build
+cmake -DBUILD_QtDialog=ON -DQT_QMAKE_EXECUTABLE=/usr/lib/qt5/bin/qmake ../cmake-3.19.1
+
+make -j $(nproc)
+sudo make install
+cmake --version
+cd ..
+```
+update for PC if needed
+
 ```
  sudo apt install -y cmake
  sudo apt install -y build-essential autoconf libtool pkg-config
